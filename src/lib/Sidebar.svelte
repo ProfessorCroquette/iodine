@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import packageJson from '../../package.json';
   import { ask, save, open as openDialog } from '@tauri-apps/plugin-dialog';
   import { writeTextFile, readTextFile } from '@tauri-apps/plugin-fs';
   import { platform } from '@tauri-apps/plugin-os';
@@ -290,6 +291,7 @@
         {isImporting ? 'Importing…' : 'Import'}
       </button>
     </div>
+    <span class="app-version">v.{packageJson.version}</span>
   </div>
 </aside>
 
@@ -554,6 +556,12 @@
     display: flex;
     gap: 0.5rem;
   }
+
+  .app-version {
+    color: var(--muted);
+    font-size: 0.7rem;
+    text-align: center;
+  }
   
   .footer-btn {
     flex: 1;
@@ -636,5 +644,9 @@
     }
     .sidebar.open { transform: translateX(0); }
     .sidebar-header { display: flex; }
+    .sidebar-footer {
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+    .footer-actions { order: -1; }
   }
 </style>
