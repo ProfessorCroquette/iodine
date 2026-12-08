@@ -1,6 +1,6 @@
 {
   "name": "iodine",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "",
   "type": "module",
   "scripts": {
@@ -16,8 +16,11 @@
   "dependencies": {
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-fs": "^2.8.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
-    "@tauri-apps/plugin-sql": "^2.7.0"
+    "@tauri-apps/plugin-os": "^2.4.0",
+    "@tauri-apps/plugin-sql": "^2.7.0",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",

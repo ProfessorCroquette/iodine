@@ -1,20 +1,96 @@
-:root {
-  --indigo: #4f46e5;
-  --indigo-dark: #4338ca;
-  --indigo-soft: #e0e7ff;
+/* ─────────────────────────────────────────────────────────
+   Theme Variables
+   ───────────────────────────────────────────────────────── */
+
+/* Default: Indigo Sky (Light) */
+:root, [data-theme="indigosky"] {
+  --bg: #ffffff;
+  --bg-subtle: #f8fafc;
+  --sidebar-bg: #fbfbfc;
+  --card-bg: #ffffff;
+  
   --text: #1e1b4b;
   --muted: #6b7280;
   --border: #e5e7eb;
+  
+  --indigo: #4f46e5;
+  --indigo-dark: #4338ca;
+  --indigo-soft: #e0e7ff;
+  
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
 }
 
+/* Night Sky (Dark Blue) */
+[data-theme="nightsky"] {
+  --bg: #0f172a;
+  --bg-subtle: #1e293b;
+  --sidebar-bg: #0b1120;
+  --card-bg: #1e293b;
+  
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+  
+  --indigo: #818cf8;
+  --indigo-dark: #6366f1;
+  --indigo-soft: #312e81;
+  
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+}
+
+/* Black & Blue (High Contrast) */
+[data-theme="blackblue"] {
+  --bg: #000000;
+  --bg-subtle: #111111;
+  --sidebar-bg: #050505;
+  --card-bg: #111111;
+  
+  --text: #ffffff;
+  --muted: #888888;
+  --border: #333333;
+  
+  --indigo: #3b82f6;
+  --indigo-dark: #2563eb;
+  --indigo-soft: #1e3a8a;
+  
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+}
+
+/* Mentaiko (Warm Dark) */
+[data-theme="mentaiko"] {
+  --bg: #1c1312;
+  --bg-subtle: #2d1f1d;
+  --sidebar-bg: #150e0d;
+  --card-bg: #2d1f1d;
+  
+  --text: #fdecec;
+  --muted: #a8a29e;
+  --border: #44403c;
+  
+  --indigo: #f97316;
+  --indigo-dark: #ea580c;
+  --indigo-soft: #431407;
+  
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Global Resets
+   ───────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #fff;
+  background: var(--bg);
   color: var(--text);
   line-height: 1.5;
+  /* Smooth transition when switching themes */
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3 { margin: 0 0 0.5rem; }
@@ -22,50 +98,72 @@ p { margin: 0 0 0.5rem; }
 
 a { color: var(--indigo); }
 
+/* ─────────────────────────────────────────────────────────
+   Form Elements
+   ───────────────────────────────────────────────────────── */
 input, select, textarea {
   font: inherit;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--card-bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
+
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--indigo);
   box-shadow: 0 0 0 3px var(--indigo-soft);
 }
 
+/* ─────────────────────────────────────────────────────────
+   Buttons
+   ───────────────────────────────────────────────────────── */
 button {
   font: inherit;
   cursor: pointer;
   padding: 0.5rem 1rem;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: #fff;
+  background: var(--card-bg);
   color: var(--text);
+  transition: all 0.15s ease;
 }
+
 button:hover:not(:disabled) {
   background: var(--indigo-soft);
   border-color: var(--indigo-soft);
+  color: var(--indigo-dark); /* Ensure text stays readable on hover */
 }
+
+/* Fix hover text color for dark themes where indigo-soft is dark */
+[data-theme="nightsky"] button:hover:not(:disabled),
+[data-theme="blackblue"] button:hover:not(:disabled),
+[data-theme="mentaiko"] button:hover:not(:disabled) {
+  color: var(--text);
+}
+
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 
+/* Primary Button */
 button.primary, button[type="submit"] {
   background: var(--indigo);
   border-color: var(--indigo);
-  color: #fff;
+  color: var(--primary-text, #fff); /* Fallback to white if not defined */
 }
 button.primary:hover:not(:disabled), button[type="submit"]:hover:not(:disabled) {
   background: var(--indigo-dark);
   border-color: var(--indigo-dark);
 }
 
+/* Danger Button */
 button.danger {
-  background: #dc2626;
-  border-color: #dc2626;
-  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff; /* Always white text on red */
 }
 button.danger:hover:not(:disabled) {
-  background: #b91c1c;
-  border-color: #b91c1c;
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
 }
